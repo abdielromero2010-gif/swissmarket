@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SwissMarket – La Marketplace Suisse</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#C8102E;--red-dark:#9e0c23;--red-light:#fdf1f3;
+  --dark:#0f0f0f;--dark2:#1a1a1a;--dark3:#252525;
+  --mid:#5a5a5a;--light:#a0a0a0;--lighter:#d0d0d0;
+  --cream:#faf8f5;--white:#ffffff;
+  --border:#ebebeb;--border2:#e0e0e0;
+  --success:#1a7f4b;--success-light:#eef7f2;
+  --gold:#b8933e;
+  --radius:12px;--radius-sm:8px;--radius-lg:18px;--radius-xl:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);min-height:100vh;overflow-x:hidden;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;animation:fadeUp .32s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ LOGO SVG ═══ */
+/* Clean shopping bag with Swiss cross — no mountains */
+
+/* ═══ TOP NAV ═══ */
+nav.top-nav{
+  background:var(--dark);padding:0 1.6rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;position:sticky;top:0;z-index:100;
+  border-bottom:2.5px solid var(--red);
+}
+.logo{display:flex;align-items:center;gap:.65rem;cursor:pointer;}
+.logo-icon{width:34px;height:34px;flex-shrink:0;}
+.logo-wordmark{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;letter-spacing:-.01em;}
+.logo-wordmark .w1{color:#fff;}
+.logo-wordmark .w2{color:var(--red);}
+.nav-actions{display:flex;gap:.5rem;align-items:center;}
+.nav-btn{background:transparent;border:1.5px solid rgba(255,255,255,.22);color:rgba(255,255,255,.85);padding:.38rem .9rem;border-radius:6px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .18s;white-space:nowrap;letter-spacing:.01em;}
+.nav-btn:hover{border-color:var(--red);color:var(--red);}
+.nav-btn.solid{background:var(--red);border-color:var(--red);color:#fff;}
+.nav-btn.solid:hover{background:var(--red-dark);}
+
+/* ═══ LANDING HERO ═══ */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden;background:var(--dark2);}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,16,46,.12) 0%, transparent 70%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:rgba(200,16,46,.12);border:1px solid rgba(200,16,46,.28);color:var(--red);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.3rem .9rem;border-radius:20px;margin-bottom:1.6rem;}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6.5vw,4.6rem);font-weight:900;line-height:1.04;margin-bottom:1.1rem;color:#fff;letter-spacing:-.02em;}
+.hero-title em{color:var(--red);font-style:normal;}
+.hero-sub{font-size:.97rem;color:rgba(255,255,255,.55);max-width:480px;margin:0 auto 2rem;line-height:1.8;font-weight:400;}
+.hero-ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem;}
+.cta-primary{background:var(--red);color:#fff;border:none;padding:.78rem 1.7rem;border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;letter-spacing:.01em;}
+.cta-primary:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(200,16,46,.35);}
+.cta-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.25);color:rgba(255,255,255,.8);padding:.78rem 1.7rem;border-radius:8px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.cta-ghost:hover{border-color:rgba(255,255,255,.55);color:#fff;}
+.hero-pills{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;}
+.pill{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.65);border-radius:20px;padding:.28rem .75rem;font-size:.73rem;font-weight:500;}
+.pill b{color:rgba(255,255,255,.9);}
+.hero-divider{width:100%;max-width:600px;margin:3rem auto 0;border-top:1px solid rgba(255,255,255,.08);padding-top:2.5rem;}
+.hero-stats{display:flex;gap:0;justify-content:center;}
+.hstat{flex:1;text-align:center;padding:0 1rem;border-right:1px solid rgba(255,255,255,.08);}
+.hstat:last-child{border:none;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--red);}
+.hstat-label{font-size:.67rem;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.13em;margin-top:.18rem;font-weight:500;}
+
+/* ═══ VALUE SECTION ═══ */
+.value-section{background:var(--white);padding:3.5rem 1.5rem;}
+.section-tag{display:inline-block;background:var(--red-light);color:var(--red);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .75rem;border-radius:4px;margin-bottom:.9rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:.4rem;letter-spacing:-.01em;}
+.section-sub{color:var(--light);font-size:.88rem;margin-bottom:2rem;max-width:500px;line-height:1.65;}
+.value-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;max-width:960px;margin:0 auto;}
+.value-card{border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;background:var(--cream);transition:border .2s;}
+.value-card:hover{border-color:var(--red);}
+.vc-icon{width:38px;height:38px;border-radius:10px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:.9rem;}
+.value-card h3{font-size:.92rem;font-weight:700;margin-bottom:.3rem;letter-spacing:-.01em;}
+.value-card p{font-size:.8rem;color:var(--mid);line-height:1.65;}
+
+/* ═══ AUTH ═══ */
+.auth-bg{flex:1;background:var(--dark2);display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.auth-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(200,16,46,.1) 0%,transparent 65%);pointer-events:none;}
+.auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;position:relative;z-index:1;}
+.auth-card{background:var(--white);border-radius:var(--radius-lg);padding:2.2rem;width:100%;max-width:420px;border:1px solid var(--border);box-shadow:0 20px 80px rgba(0,0,0,.25);}
+.auth-logo-row{display:flex;align-items:center;gap:.5rem;margin-bottom:1.6rem;}
+.auth-logo-icon{width:32px;height:32px;}
+.auth-logo-text{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--dark);letter-spacing:-.01em;}
+.auth-logo-text span{color:var(--red);}
+.auth-h{font-size:1.4rem;font-weight:700;margin-bottom:.22rem;letter-spacing:-.02em;}
+.auth-sub{color:var(--light);font-size:.83rem;margin-bottom:1.4rem;line-height:1.55;}
+.btn-google{width:100%;display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.78rem;border:1.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--white);font-family:'Inter',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s;margin-bottom:1rem;color:var(--dark);box-shadow:0 1px 3px rgba(0,0,0,.05);}
+.btn-google:hover{border-color:#4285F4;box-shadow:0 2px 14px rgba(66,133,244,.16);}
+.divider{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;color:var(--lighter);font-size:.75rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.form-group{margin-bottom:.85rem;}
+label{display:block;font-size:.76rem;font-weight:600;color:var(--mid);margin-bottom:.28rem;letter-spacing:.01em;}
+.req{color:var(--red);}
+input[type=text],input[type=email],input[type=password],input[type=number],textarea,select{width:100%;padding:.65rem .9rem;border:1.5px solid var(--border2);border-radius:var(--radius-sm);font-family:'Inter',sans-serif;font-size:.88rem;color:var(--dark);background:var(--cream);outline:none;transition:border .18s,background .18s;}
+input:focus,textarea:focus,select:focus{border-color:var(--red);background:var(--white);box-shadow:0 0 0 3px rgba(200,16,46,.08);}
+.btn-full{width:100%;padding:.8rem;border-radius:var(--radius-sm);font-size:.9rem;font-weight:700;cursor:pointer;border:none;font-family:'Inter',sans-serif;letter-spacing:.01em;}
+.btn-red{background:var(--red);color:#fff;transition:background .18s,transform .18s;}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-1px);}
+.auth-switch{text-align:center;margin-top:.9rem;font-size:.81rem;color:var(--light);}
+.auth-switch a{color:var(--red);cursor:pointer;font-weight:600;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;}
+.alert{padding:.6rem .85rem;border-radius:var(--radius-sm);font-size:.8rem;margin-bottom:.85rem;font-weight:500;}
+.alert-err{background:#fef2f3;color:var(--red);border:1px solid #fac5cb;}
+.alert-ok{background:var(--success-light);color:var(--success);border:1px solid #b6dfc4;}
+
+/* ═══ GOOGLE POPUP ═══ */
+.g-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.g-overlay.open{display:flex;animation:fadeUp .2s ease;}
+.g-popup{background:#fff;border-radius:16px;padding:2rem;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.g-popup-head{display:flex;align-items:center;gap:.65rem;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.g-popup-head h3{font-size:.97rem;font-weight:700;color:#202124;}
+.g-popup-head p{font-size:.76rem;color:#5f6368;margin-top:.1rem;}
+.g-accounts{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1rem;}
+.g-account{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border:1.5px solid #e8eaed;border-radius:10px;cursor:pointer;transition:all .16s;}
+.g-account:hover{border-color:#4285F4;background:#f8f9fe;}
+.g-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#fff;flex-shrink:0;}
+.g-name{font-size:.87rem;font-weight:600;color:#202124;}
+.g-email{font-size:.73rem;color:#5f6368;}
+.g-cancel{width:100%;background:none;border:none;color:#5f6368;font-size:.8rem;cursor:pointer;padding:.5rem;border-radius:6px;font-family:'Inter',sans-serif;}
+.g-cancel:hover{background:#f1f3f4;}
+
+/* ═══ APP SHELL ═══ */
+.tab-content{flex:1;display:none;flex-direction:column;padding-bottom:96px;}
+.tab-content.active{display:flex;}
+.page-hd{background:var(--dark2);padding:1.3rem 1.4rem;color:#fff;border-bottom:1px solid rgba(255,255,255,.06);}
+.page-hd h1{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;letter-spacing:-.01em;}
+.page-hd p{color:rgba(255,255,255,.42);font-size:.78rem;margin-top:.14rem;}
+
+/* ═══ PRODUCTS ═══ */
+.toolbar{display:flex;gap:.5rem;align-items:center;padding:.9rem 1.3rem;background:var(--white);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.filter-select{flex:1;min-width:130px;padding:.52rem .75rem;border:1.5px solid var(--border2);border-radius:var(--radius-sm);background:var(--cream);font-family:'Inter',sans-serif;font-size:.8rem;cursor:pointer;outline:none;color:var(--dark);font-weight:500;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem;padding:1.3rem;}
+.product-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;transition:transform .22s,box-shadow .22s,border .22s;cursor:pointer;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.1);border-color:var(--border2);}
+.product-img{height:185px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#f7f4f0;}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.product-card:hover .product-img img{transform:scale(1.03);}
+.badge-row{position:absolute;top:.55rem;left:.55rem;display:flex;gap:.3rem;flex-wrap:wrap;z-index:1;}
+.pbadge{color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .52rem;border-radius:5px;}
+.pbadge.pcat{background:var(--red);}
+.pbadge.pbrand{background:var(--dark);}
+.pbadge.pown{background:var(--success);}
+.fav-btn{position:absolute;top:.55rem;right:.55rem;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);border:none;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:all .18s;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+.fav-btn:hover{transform:scale(1.15);}
+.fav-btn.active{background:var(--red-light);}
+.product-info{padding:.95rem;}
+.product-name{font-weight:600;font-size:.88rem;margin-bottom:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;}
+.product-seller{font-size:.72rem;color:var(--light);margin-bottom:.6rem;}
+.product-seller strong{color:var(--red);}
+.product-footer{display:flex;justify-content:space-between;align-items:center;}
+.product-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;letter-spacing:-.01em;}
+.product-price small{font-size:.65rem;font-family:'Inter',sans-serif;color:var(--light);font-weight:400;}
+.btn-view{background:var(--dark);color:#fff;border:none;padding:.38rem .88rem;border-radius:6px;font-family:'Inter',sans-serif;font-size:.74rem;font-weight:600;cursor:pointer;transition:background .18s;letter-spacing:.01em;}
+.btn-view:hover{background:var(--red);}
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--light);text-align:center;padding:3.5rem 1.5rem;flex:1;gap:.5rem;}
+.empty-icon{font-size:2.8rem;margin-bottom:.5rem;opacity:.7;}
+.empty-state p{font-size:.88rem;line-height:1.6;}
+
+/* ═══ SEARCH ═══ */
+.search-wrap{padding:1.3rem;}
+.search-big{position:relative;margin-bottom:1rem;}
+.search-big input{padding:.85rem 1rem .85rem 2.8rem;font-size:.93rem;background:var(--white);border:2px solid var(--border2);}
+.search-big:focus-within input{border-color:var(--red);}
+.search-icon-big{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--lighter);font-size:1rem;pointer-events:none;}
+.search-tags{display:flex;gap:.42rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.stag{padding:.34rem .78rem;background:var(--white);border:1.5px solid var(--border2);border-radius:20px;font-size:.74rem;cursor:pointer;transition:all .15s;font-weight:500;color:var(--mid);}
+.stag:hover{background:var(--dark);border-color:var(--dark);color:#fff;}
+
+/* ═══ MODALS ═══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;animation:fadeUp .22s ease;}
+.modal{background:var(--white);border-radius:var(--radius-lg);padding:1.7rem;width:100%;max-width:520px;position:relative;max-height:90vh;overflow-y:auto;}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1rem;letter-spacing:-.01em;}
+.modal-close{position:absolute;top:.85rem;right:.85rem;background:var(--cream);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:.85rem;color:var(--mid);transition:background .15s;}
+.modal-close:hover{background:var(--border2);}
+.comm-note{background:var(--red-light);border:1px solid #fac5cb;border-radius:8px;padding:.6rem .9rem;font-size:.78rem;color:var(--red);margin-bottom:.9rem;font-weight:500;}
+.section-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--lighter);margin-bottom:.4rem;margin-top:.8rem;}
+.type-selector{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.4rem;}
+.type-btn{padding:.85rem .5rem;border:2px solid var(--border2);border-radius:var(--radius-sm);background:var(--cream);cursor:pointer;text-align:center;font-family:'Inter',sans-serif;font-size:.77rem;font-weight:600;transition:all .16s;color:var(--mid);}
+.type-btn .ticon{font-size:1.3rem;display:block;margin-bottom:.22rem;}
+.type-btn:hover,.type-btn.active{border-color:var(--red);background:var(--red-light);color:var(--red);}
+.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin-top:.5rem;max-height:170px;overflow-y:auto;}
+.brand-btn{padding:.36rem .2rem;border:1.5px solid var(--border2);border-radius:6px;background:var(--cream);cursor:pointer;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:600;text-align:center;transition:all .14s;color:var(--mid);}
+.brand-btn:hover,.brand-btn.active{border-color:var(--dark);background:var(--dark);color:#fff;}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem;}
+.cat-btn{padding:.4rem .2rem;border:1.5px solid var(--border2);border-radius:6px;background:var(--cream);cursor:pointer;text-align:center;font-size:.65rem;font-family:'Inter',sans-serif;font-weight:500;transition:all .14s;color:var(--mid);}
+.cat-btn:hover,.cat-btn.active{border-color:var(--red);background:var(--red-light);color:var(--red);}
+.upload-zone{border:2px dashed var(--border2);border-radius:var(--radius-sm);padding:1.2rem;text-align:center;cursor:pointer;transition:all .18s;background:var(--cream);position:relative;}
+.upload-zone:hover{border-color:var(--red);background:var(--red-light);}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.upload-zone .up-ico{font-size:1.7rem;margin-bottom:.2rem;opacity:.6;}
+.upload-zone p{font-size:.77rem;color:var(--light);}
+.img-preview-sm{width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:.6rem;display:none;}
+.net-calc{background:var(--cream);border-radius:8px;padding:.6rem .9rem;font-size:.77rem;color:var(--mid);margin-bottom:.9rem;display:none;border:1px solid var(--border);}
+/* ── PARCEL SIZE ── */
+.parcel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;}
+.parcel-btn{border:2px solid var(--border);border-radius:10px;background:var(--cream);cursor:pointer;padding:.55rem .3rem;display:flex;flex-direction:column;align-items:center;gap:.18rem;transition:all .18s;font-family:'DM Sans',sans-serif;}
+.parcel-btn:hover,.parcel-btn.active{border-color:var(--red);background:#fde8eb;}
+.parcel-ico{font-size:1.4rem;line-height:1;}
+.parcel-name{font-size:.76rem;font-weight:700;color:var(--dark);}
+.parcel-btn.active .parcel-name{color:var(--red);}
+.parcel-desc{font-size:.62rem;color:var(--light);text-align:center;line-height:1.35;}
+.parcel-btn.active .parcel-desc{color:var(--red-dark);}
+
+/* BUY MODAL */
+.buy-img{width:100%;height:160px;border-radius:var(--radius-sm);overflow:hidden;background:var(--cream);display:flex;align-items:center;justify-content:center;margin-bottom:.9rem;font-size:3.5rem;}
+.buy-img img{width:100%;height:100%;object-fit:cover;}
+.info-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.38rem;font-size:.83rem;}
+.info-row.total{font-weight:700;border-top:1px solid var(--border);padding-top:.38rem;margin:0;}
+.modal-btns{display:flex;gap:.55rem;margin-top:1rem;}
+.btn-outline-dark{background:var(--cream);color:var(--dark);border:1.5px solid var(--border2);border-radius:var(--radius-sm);padding:.78rem;font-size:.87rem;font-weight:600;cursor:pointer;flex:1;font-family:'Inter',sans-serif;transition:all .16s;}
+.btn-outline-dark:hover{border-color:var(--dark);}
+
+/* ═══ MESSAGES ═══ */
+.conv-list{flex:1;}
+.conv-item{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.3rem;background:var(--white);border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.conv-item:hover{background:var(--cream);}
+.conv-av{width:44px;height:44px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Playfair Display',serif;font-size:1rem;flex-shrink:0;}
+.conv-meta{flex:1;min-width:0;}
+.conv-top{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;}
+.conv-name{font-weight:600;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;}
+.conv-time{font-size:.68rem;color:var(--lighter);flex-shrink:0;}
+.conv-preview{font-size:.77rem;color:var(--mid);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.conv-product-tag{font-size:.67rem;color:var(--red);margin-top:.1rem;font-weight:600;}
+.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;}
+
+/* CHAT */
+.chat-screen{display:none;flex-direction:column;position:fixed;inset:0;background:var(--cream);z-index:400;}
+.chat-screen.open{display:flex;animation:fadeUp .2s ease;}
+.chat-hd{background:var(--dark);color:#fff;padding:.9rem 1.2rem;display:flex;align-items:center;gap:.75rem;border-bottom:2px solid var(--red);}
+.chat-back{background:rgba(255,255,255,.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;transition:background .15s;}
+.chat-back:hover{background:rgba(255,255,255,.2);}
+.chat-info{flex:1;min-width:0;}
+.chat-who{font-family:'Playfair Display',serif;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-about{font-size:.7rem;color:rgba(255,255,255,.45);margin-top:.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-body{flex:1;overflow-y:auto;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;}
+.msg{max-width:76%;padding:.6rem .85rem;border-radius:16px;font-size:.86rem;line-height:1.48;word-wrap:break-word;}
+.msg.them{background:var(--white);border:1px solid var(--border);align-self:flex-start;border-bottom-left-radius:4px;}
+.msg.me{background:var(--red);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+.msg-time{font-size:.62rem;color:var(--light);margin-top:.18rem;}
+.msg.me .msg-time{color:rgba(255,255,255,.55);text-align:right;}
+.chat-footer{display:flex;gap:.45rem;padding:.65rem .95rem;background:var(--white);border-top:1px solid var(--border);align-items:center;}
+.chat-footer input{padding:.6rem 1rem;border-radius:20px;font-size:.88rem;background:var(--cream);flex:1;}
+.chat-send{background:var(--red);border:none;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .18s;}
+.chat-send:hover{background:var(--red-dark);}
+.chat-send svg{width:18px;height:18px;}
+
+/* ═══ PROFILE ═══ */
+.profile-hero{background:var(--dark2);color:#fff;padding:2rem 1.4rem 1.6rem;text-align:center;}
+.prof-av{width:72px;height:72px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.75rem;color:#fff;font-weight:700;margin:0 auto .8rem;border:2.5px solid rgba(255,255,255,.15);}
+.prof-name{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:-.01em;}
+.prof-sub{color:rgba(255,255,255,.42);font-size:.78rem;margin-top:.2rem;}
+.pstats{display:flex;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);}
+.pstat{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.08);}
+.pstat:last-child{border:none;}
+.pstat-val{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--red);}
+.pstat-label{font-size:.64rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.1em;margin-top:.1rem;font-weight:500;}
+.profile-body{padding:1.3rem;flex:1;}
+.dash-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-bottom:1.3rem;}
+.dash-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:.95rem;}
+.dash-card-label{font-size:.66rem;color:var(--light);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.25rem;font-weight:600;}
+.dash-card-val{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;letter-spacing:-.01em;}
+.dash-card-val.red{color:var(--red);}
+/* Profile menu */
+.profile-menu{background:var(--white);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);margin-bottom:.9rem;}
+.pm-item{display:flex;align-items:center;gap:.85rem;padding:.88rem 1.1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .14s;}
+.pm-item:last-child{border-bottom:none;}
+.pm-item:hover{background:var(--cream);}
+.pm-ico{font-size:1.1rem;width:26px;text-align:center;flex-shrink:0;}
+.pm-label{flex:1;font-size:.88rem;font-weight:500;letter-spacing:-.01em;}
+.pm-arrow{color:var(--lighter);font-size:.85rem;font-weight:300;}
+.pm-item.danger .pm-label{color:var(--red);}
+/* listing rows in modal */
+.listing-row{display:flex;align-items:center;gap:.75rem;background:var(--cream);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.62rem .85rem;margin-bottom:.5rem;}
+.listing-thumb{width:42px;height:42px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;overflow:hidden;}
+.listing-thumb img{width:100%;height:100%;object-fit:cover;}
+.listing-info{flex:1;min-width:0;}
+.listing-name{font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.listing-meta{font-size:.69rem;color:var(--light);margin-top:.08rem;}
+.listing-price{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;margin-right:.4rem;white-space:nowrap;}
+.btn-del{background:var(--red-light);color:var(--red);border:none;padding:.27rem .62rem;border-radius:6px;cursor:pointer;font-size:.7rem;font-weight:600;}
+/* settings */
+.settings-sec-title{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--lighter);margin:.95rem 0 .42rem;}
+.inline-field{display:flex;gap:.45rem;align-items:center;}
+.inline-field input{flex:1;}
+.btn-save-sm{background:var(--dark);color:#fff;border:none;padding:.5rem .82rem;border-radius:6px;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:background .15s;}
+.btn-save-sm:hover{background:var(--red);}
+.btn-danger{background:var(--red-light);color:var(--red);border:1.5px solid #fac5cb;width:100%;padding:.78rem;border-radius:var(--radius-sm);font-weight:700;cursor:pointer;font-size:.87rem;margin-top:.5rem;font-family:'Inter',sans-serif;transition:all .18s;}
+.btn-danger:hover{background:var(--red);color:#fff;}
+
+/* ═══ BOTTOM NAV ═══ */
+.bottom-nav{
+  position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+  background:rgba(15,15,15,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:36px;display:flex;align-items:flex-end;
+  padding:.4rem .8rem .5rem;z-index:99;
+  box-shadow:0 8px 40px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.06);
+  width:calc(100% - 28px);max-width:380px;
+  gap:.2rem;
+}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;background:none;border:none;cursor:pointer;padding:.42rem .1rem;color:rgba(255,255,255,.35);transition:color .2s;position:relative;}
+.nav-item svg{width:22px;height:22px;transition:transform .2s;}
+.nav-item.active{color:#fff;}
+.nav-item.active svg{transform:scale(1.05);}
+.nav-label{font-size:.6rem;font-weight:600;letter-spacing:.03em;font-family:'Inter',sans-serif;}
+.nav-sell-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;}
+.nav-sell-btn{width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(200,16,46,.5);transition:all .2s;margin-bottom:-3px;}
+.nav-sell-btn:hover{background:var(--red-dark);transform:scale(1.08);}
+.nav-sell-btn svg{width:26px;height:26px;}
+.nav-badge{position:absolute;top:.2rem;right:50%;transform:translateX(14px);background:var(--red);color:#fff;font-size:.58rem;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;padding:0 3px;}
+
+/* ═══ PURCHASE CONFIRM ═══ */
+.confirm-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--cream);}
+.confirm-card{background:var(--white);border-radius:var(--radius-lg);padding:2.2rem;max-width:390px;width:100%;text-align:center;box-shadow:0 8px 50px rgba(0,0,0,.08);border:1px solid var(--border);}
+.confirm-ico{width:64px;height:64px;background:var(--success-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:1.8rem;}
+.confirm-title{font-family:'Playfair Display',serif;font-size:1.45rem;margin-bottom:.35rem;letter-spacing:-.01em;}
+.confirm-sub{color:var(--light);margin-bottom:1.4rem;font-size:.85rem;line-height:1.55;}
+.confirm-detail{background:var(--cream);border-radius:var(--radius-sm);padding:.9rem;margin-bottom:1.3rem;text-align:left;border:1px solid var(--border);}
+
+footer{background:#0f0f0f;color:rgba(255,255,255,.25);text-align:center;padding:1.1rem;font-size:.7rem;letter-spacing:.02em;}
+@media(max-width:600px){
+  .form-row,.type-selector{grid-template-columns:1fr;}
+  .brand-grid{grid-template-columns:repeat(3,1fr);}
+  .category-grid{grid-template-columns:repeat(3,1fr);}
+  nav.top-nav{padding:0 1rem;}
+  .products-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+  .product-img{height:150px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ SVG DEFS ═══════ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden">
+  <!-- Clean shopping bag logo — no mountains, just the bag + Swiss cross -->
+  <symbol id="logo-sm" viewBox="0 0 48 48">
+    <!-- Bag body -->
+    <rect x="7" y="20" width="34" height="24" rx="5" fill="#C8102E"/>
+    <!-- Bag handle (rounded top) -->
+    <path d="M17 20 C17 12 31 12 31 20" stroke="white" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <!-- Swiss cross: vertical bar -->
+    <rect x="21.5" y="27" width="5" height="11" rx="1" fill="white"/>
+    <!-- Swiss cross: horizontal bar -->
+    <rect x="17.5" y="30.5" width="13" height="4" rx="1" fill="white"/>
+  </symbol>
+  <!-- Nav icons -->
+  <symbol id="ico-discover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+  </symbol>
+  <symbol id="ico-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>
+  </symbol>
+  <symbol id="ico-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+  </symbol>
+  <symbol id="ico-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+  </symbol>
+  <symbol id="ico-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+  </symbol>
+  <symbol id="ico-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+  </symbol>
+</svg>
+
+<!-- ═══════════════════ LANDING ═══════════════════ -->
+<div id="screen-landing" class="screen active">
+  <nav class="top-nav">
+    <div class="logo" onclick="showScreen('screen-landing')">
+      <svg class="logo-icon"><use href="#logo-sm"/></svg>
+      <div class="logo-wordmark"><span class="w1">Swiss</span><span class="w2">Market</span></div>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-btn" onclick="showScreen('screen-login')">Connexion</button>
+      <button class="nav-btn solid" onclick="showScreen('screen-register')">S'inscrire</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">🇨🇭 Marketplace Suisse</div>
+    <h1 class="hero-title">Achetez, Revendez,<br/><em>Créez & Vendez</em></h1>
+    <p class="hero-sub">La première plateforme qui réunit revendeurs de marques et entrepreneurs locaux suisses. Simple, sécurisé, 100% suisse.</p>
+    <div class="hero-ctas">
+      <button class="cta-primary" onclick="showScreen('screen-register')">Créer un compte gratuit</button>
+      <button class="cta-ghost" onclick="showScreen('screen-login')">J'ai déjà un compte</button>
+    </div>
+    <div class="hero-pills">
+      <span class="pill">👟 <b>Nike, Rolex, Supreme</b> — Revente</span>
+      <span class="pill">🧀 <b>Artisans suisses</b> — Produits locaux</span>
+      <span class="pill">💰 <b>12%</b> de commission</span>
+      <span class="pill">💬 Messagerie intégrée</span>
+    </div>
+    <div class="hero-divider">
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">12%</div><div class="hstat-label">Commission</div></div>
+        <div class="hstat"><div class="hstat-num">100%</div><div class="hstat-label">Suisse</div></div>
+        <div class="hstat"><div class="hstat-num">∞</div><div class="hstat-label">Possibilités</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="value-section">
+    <div style="max-width:960px;margin:0 auto;">
+      <div class="section-tag">Pourquoi SwissMarket</div>
+      <h2 class="section-title">La plateforme pensée pour vous</h2>
+      <p class="section-sub">Acheteurs à la recherche de bonnes affaires, vendeurs de marques ou créateurs locaux — SwissMarket est fait pour tout le monde.</p>
+      <div class="value-grid">
+        <div class="value-card"><div class="vc-icon">👗</div><h3>Revente de marques</h3><p>Nike, Rolex, Supreme, LV… Revendez vos articles authentiques rapidement et en toute confiance.</p></div>
+        <div class="value-card"><div class="vc-icon">🌿</div><h3>Entrepreneurs suisses</h3><p>Fromages artisanaux, montres, bijoux faits main — soutenez directement les créateurs de chez vous.</p></div>
+        <div class="value-card"><div class="vc-icon">💶</div><h3>12% de commission</h3><p>Transparent, sans frais cachés. Le reste vous revient directement — toujours.</p></div>
+        <div class="value-card"><div class="vc-icon">💬</div><h3>Messagerie directe</h3><p>Négociez, posez vos questions, concluez vos ventes — directement entre acheteurs et vendeurs.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 SwissMarket — La Marketplace Suisse</footer>
+</div>
+
+<!-- ═══════════════════ REGISTER ═══════════════════ -->
+<div id="screen-register" class="screen">
+  <div class="auth-bg">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo-row">
+          <svg class="auth-logo-icon"><use href="#logo-sm"/></svg>
+          <div class="auth-logo-text">Swiss<span>Market</span></div>
+        </div>
+        <h2 class="auth-h">Créer un compte</h2>
+        <p class="auth-sub">Rejoignez la communauté des acheteurs et vendeurs suisses.</p>
+        <button class="btn-google" onclick="openGooglePopup()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.3C9.7 38.7 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4 5.6l6.2 5.2C40.6 36 44 30.5 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+          Continuer avec Google
+        </button>
+        <div class="divider">ou par email</div>
+        <div id="reg-alert"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Prénom <span class="req">*</span></label><input type="text" id="reg-fname" placeholder="Luca"/></div>
+          <div class="form-group"><label>Nom <span class="req">*</span></label><input type="text" id="reg-lname" placeholder="Müller"/></div>
+        </div>
+        <div class="form-group"><label>Email <span class="req">*</span></label><input type="email" id="reg-email" placeholder="luca@example.ch"/></div>
+        <div class="form-group"><label>Ville / Canton <span class="req">*</span></label><input type="text" id="reg-city" placeholder="Genève, GE"/></div>
+        <div class="form-group"><label>Mot de passe <span class="req">*</span></label><input type="password" id="reg-pwd" placeholder="Minimum 6 caractères"/></div>
+        <div class="form-group"><label>Confirmer <span class="req">*</span></label><input type="password" id="reg-pwd2" placeholder="Répétez le mot de passe"/></div>
+        <button class="btn-full btn-red" onclick="doRegister()">Créer mon compte</button>
+        <div class="auth-switch">Déjà un compte ? <a onclick="showScreen('screen-login')">Se connecter</a></div>
+        <div class="auth-switch" style="margin-top:.4rem;"><a onclick="showScreen('screen-landing')">← Retour à l'accueil</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ LOGIN ═══════════════════ -->
+<div id="screen-login" class="screen">
+  <div class="auth-bg">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo-row">
+          <svg class="auth-logo-icon"><use href="#logo-sm"/></svg>
+          <div class="auth-logo-text">Swiss<span>Market</span></div>
+        </div>
+        <h2 class="auth-h">Connexion</h2>
+        <p class="auth-sub">Content de vous revoir sur SwissMarket.</p>
+        <button class="btn-google" onclick="openGooglePopup()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.3C9.7 38.7 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4 5.6l6.2 5.2C40.6 36 44 30.5 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+          Se connecter avec Google
+        </button>
+        <div class="divider">ou par email</div>
+        <div id="login-alert"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="votre@email.ch"/></div>
+        <div class="form-group"><label>Mot de passe</label><input type="password" id="login-pwd" placeholder="Votre mot de passe"/></div>
+        <button class="btn-full btn-red" onclick="doLogin()">Se connecter</button>
+        <div class="auth-switch">Pas encore de compte ? <a onclick="showScreen('screen-register')">S'inscrire gratuitement</a></div>
+        <div class="auth-switch" style="margin-top:.4rem;"><a onclick="showScreen('screen-landing')">← Retour à l'accueil</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ GOOGLE POPUP ═══════════════════ -->
+<div class="g-overlay" id="google-popup">
+  <div class="g-popup">
+    <div class="g-popup-head">
+      <svg width="32" height="32" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c3.1 0 5.8 1.1 8 2.9l5.7-5.7C34.5 6.5 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.3 26.8 36 24 36c-5.2 0-9.7-3.3-11.3-8H6.3C9.7 38.7 16.3 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4 5.6l6.2 5.2C40.6 36 44 30.5 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <div><h3>Connexion avec Google</h3><p>Choisissez un compte pour SwissMarket</p></div>
+    </div>
+    <div class="g-accounts" id="google-accounts"></div>
+    <button class="g-cancel" onclick="closeGooglePopup()">Annuler</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ APP ═══════════════════ -->
+<div id="screen-app" class="screen">
+  <nav class="top-nav">
+    <div class="logo" onclick="showTab('home')">
+      <svg class="logo-icon"><use href="#logo-sm"/></svg>
+      <div class="logo-wordmark"><span class="w1">Swiss</span><span class="w2">Market</span></div>
+    </div>
+  </nav>
+
+  <!-- DISCOVER -->
+  <div class="tab-content active" id="tab-home">
+    <div class="page-hd"><h1>Découvrir</h1><p>Articles de marque · Créations locales · Tout en un endroit</p></div>
+    <div class="toolbar">
+      <select class="filter-select" id="cat-filter" onchange="renderProducts()">
+        <option value="">Toutes les catégories</option>
+        <option value="Mode & Vêtements">👗 Mode & Vêtements</option>
+        <option value="Chaussures">👟 Chaussures</option>
+        <option value="Montres & Bijoux">⌚ Montres & Bijoux</option>
+        <option value="Électronique">💻 Électronique</option>
+        <option value="Sacs & Accessoires">👜 Sacs & Accessoires</option>
+        <option value="Alimentation">🧀 Alimentation</option>
+        <option value="Maison & Déco">🏡 Maison & Déco</option>
+        <option value="Art & Artisanat">🎨 Art & Artisanat</option>
+        <option value="Sport">⚽ Sport</option>
+        <option value="Autre">📦 Autre</option>
+      </select>
+      <select class="filter-select" id="type-filter" onchange="renderProducts()">
+        <option value="">Tous les types</option>
+        <option value="brand">🏷 Articles de marque</option>
+        <option value="own">🌿 Créateurs suisses</option>
+      </select>
+    </div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="tab-content" id="tab-search">
+    <div class="page-hd"><h1>Rechercher</h1><p>Trouvez exactement ce que vous cherchez</p></div>
+    <div class="search-wrap">
+      <div class="search-big">
+        <span class="search-icon-big">🔍</span>
+        <input type="text" id="search-input" placeholder="Article, marque, créateur, ville…" oninput="renderSearchResults()"/>
+      </div>
+      <div class="search-tags">
+        <button class="stag" onclick="qs('Nike')">👟 Nike</button>
+        <button class="stag" onclick="qs('Rolex')">⌚ Rolex</button>
+        <button class="stag" onclick="qs('Supreme')">🏷 Supreme</button>
+        <button class="stag" onclick="qs('Louis Vuitton')">👜 Louis Vuitton</button>
+        <button class="stag" onclick="qs('Chaussures')">👟 Chaussures</button>
+        <button class="stag" onclick="qs('Alimentation')">🧀 Alimentation</button>
+        <button class="stag" onclick="qs('Art')">🎨 Art</button>
+      </div>
+      <div class="products-grid" id="search-grid" style="padding:0;"></div>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="tab-content" id="tab-messages">
+    <div class="page-hd"><h1>Messages</h1><p>Discutez avec acheteurs et vendeurs</p></div>
+    <div class="conv-list" id="conv-list"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="tab-content" id="tab-profile">
+    <div class="profile-hero">
+      <div class="prof-av" id="profile-avatar"></div>
+      <div class="prof-name" id="profile-name"></div>
+      <div class="prof-sub" id="profile-email"></div>
+      <div class="prof-sub" id="profile-city"></div>
+      <div class="pstats">
+        <div class="pstat"><div class="pstat-val" id="stat-listings">0</div><div class="pstat-label">Annonces</div></div>
+        <div class="pstat"><div class="pstat-val" id="stat-purchases">0</div><div class="pstat-label">Achats</div></div>
+        <div class="pstat"><div class="pstat-val red" id="stat-revenue">0</div><div class="pstat-label">CHF nets</div></div>
+      </div>
+    </div>
+    <div class="profile-body">
+      <div class="dash-grid">
+        <div class="dash-card"><div class="dash-card-label">Ventes réalisées</div><div class="dash-card-val red" id="stat-sales">0</div></div>
+        <div class="dash-card"><div class="dash-card-label">Commission payée</div><div class="dash-card-val" id="stat-commission">0 CHF</div></div>
+      </div>
+      <div class="profile-menu">
+        <div class="pm-item" onclick="openProfileModal('listings')">
+          <span class="pm-ico">🏷️</span><span class="pm-label">Mes annonces</span><span class="pm-arrow">›</span>
+        </div>
+        <div class="pm-item" onclick="openProfileModal('favorites')">
+          <span class="pm-ico">❤️</span><span class="pm-label">Mes favoris</span><span class="pm-arrow">›</span>
+        </div>
+        <div class="pm-item" onclick="openProfileModal('settings')">
+          <span class="pm-ico">⚙️</span><span class="pm-label">Paramètres du compte</span><span class="pm-arrow">›</span>
+        </div>
+        <div class="pm-item danger" onclick="doLogout()">
+          <span class="pm-ico">🚪</span><span class="pm-label">Se déconnecter</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="showTab('home')">
+      <svg><use href="#ico-discover"/></svg>
+      <span class="nav-label">Découvrir</span>
+    </button>
+    <button class="nav-item" data-tab="search" onclick="showTab('search')">
+      <svg><use href="#ico-search"/></svg>
+      <span class="nav-label">Rechercher</span>
+    </button>
+    <div class="nav-sell-wrap">
+      <button class="nav-sell-btn" onclick="openSellModal()">
+        <svg><use href="#ico-plus"/></svg>
+      </button>
+    </div>
+    <button class="nav-item" data-tab="messages" onclick="showTab('messages')">
+      <svg><use href="#ico-msg"/></svg>
+      <span class="nav-label">Messages</span>
+      <span class="nav-badge" id="msg-badge" style="display:none;"></span>
+    </button>
+    <button class="nav-item" data-tab="profile" onclick="showTab('profile')">
+      <svg><use href="#ico-user"/></svg>
+      <span class="nav-label">Profil</span>
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════ PURCHASE CONFIRM ═══════════════════ -->
+<div id="screen-purchase" class="screen">
+  <nav class="top-nav">
+    <div class="logo"><svg class="logo-icon"><use href="#logo-sm"/></svg><div class="logo-wordmark"><span class="w1">Swiss</span><span class="w2">Market</span></div></div>
+    <div class="nav-actions"><button class="nav-btn" onclick="showScreen('screen-app');showTab('home')">← Retour</button></div>
+  </nav>
+  <div class="confirm-wrap">
+    <div class="confirm-card">
+      <div class="confirm-ico">✅</div>
+      <div class="confirm-title">Achat confirmé !</div>
+      <div class="confirm-sub">Merci pour votre achat sur SwissMarket 🇨🇭<br/>Le vendeur a été notifié.</div>
+      <div class="confirm-detail" id="confirm-detail"></div>
+      <button class="btn-full btn-red" onclick="showScreen('screen-app');showTab('home')">Continuer à magasiner</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SELL MODAL ═══════════════════ -->
+<div class="modal-overlay" id="sell-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeSellModal()">✕</button>
+    <div class="modal-title">Mettre en vente</div>
+    <div class="comm-note">💶 SwissMarket prélève <strong>12% de commission</strong> sur le prix de vente. Le reste vous est reversé.</div>
+    <div id="sell-alert"></div>
+
+    <!-- ① PHOTOS EN PREMIER -->
+    <div class="section-label">Photos de l'article <span class="req">*</span> <span style="font-weight:400;color:var(--light);text-transform:none;letter-spacing:0;font-size:.72rem;">— max 6 photos</span></div>
+    <!-- Grille de previews + bouton ajouter -->
+    <div id="photos-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-bottom:.45rem;"></div>
+    <!-- Bouton ajouter (visible tant que < 6 photos) -->
+    <div class="upload-zone" id="upload-zone" style="padding:.9rem;">
+      <input type="file" id="sell-img" accept="image/*" multiple onchange="addImages(this)"/>
+      <div class="up-ico" style="font-size:1.4rem;">📷</div>
+      <p id="upload-txt" style="font-size:.75rem;">Cliquez pour ajouter des photos<br/><small>JPG, PNG, WEBP — max 5 MB chacune</small></p>
+    </div>
+
+    <!-- ② TYPE -->
+    <div class="section-label" style="margin-top:.85rem;">Type d'article <span class="req">*</span></div>
+    <div class="type-selector">
+      <button class="type-btn" id="type-btn-brand" onclick="selectType('brand')"><span class="ticon">🏷</span>Article de <strong>marque</strong><br/><small style="font-weight:400;color:var(--lighter)">Nike, Rolex, LV…</small></button>
+      <button class="type-btn" id="type-btn-own" onclick="selectType('own')"><span class="ticon">🌿</span>Ma <strong>création</strong><br/><small style="font-weight:400;color:var(--lighter)">Ma petite entreprise</small></button>
+    </div>
+    <div id="brand-section" style="display:none;">
+      <div class="section-label">Marque <span class="req">*</span></div>
+      <input type="text" id="brand-search" placeholder="🔍 Rechercher une marque…" oninput="filterBrands()" style="margin-bottom:.45rem;"/>
+      <div class="brand-grid" id="brand-grid"></div>
+      <div id="brand-selected-info" style="margin-top:.45rem;font-size:.75rem;color:var(--mid);padding:.38rem .6rem;background:var(--cream);border-radius:6px;border:1px solid var(--border);">Aucune marque sélectionnée</div>
+    </div>
+    <div id="own-section" style="display:none;">
+      <div class="form-group"><label>Nom de votre entreprise <span class="req">*</span></label><input type="text" id="own-bizname" placeholder="Ex: Atelier Dupont, WoodTime GE…"/></div>
+    </div>
+
+    <!-- ③ INFOS ARTICLE -->
+    <div class="form-group" style="margin-top:.75rem;"><label>Nom de l'article <span class="req">*</span></label><input type="text" id="sell-name" placeholder="Ex: Nike Air Max 90 Taille 42"/></div>
+    <div class="form-group"><label>Description <span class="req">*</span></label><textarea id="sell-desc" rows="3" placeholder="État, taille, couleur, matière, origine…"></textarea></div>
+
+    <!-- ④ CATÉGORIE -->
+    <div class="section-label">Catégorie <span class="req">*</span></div>
+    <div class="category-grid" id="sell-cats"></div>
+
+    <!-- ⑤ TAILLE DU COLIS -->
+    <div class="section-label" style="margin-top:.85rem;">Taille du colis <span class="req">*</span></div>
+    <div class="parcel-grid" id="parcel-grid">
+      <button class="parcel-btn" data-size="xs" onclick="selectParcel('xs',this)">
+        <span class="parcel-ico">📩</span>
+        <span class="parcel-name">Lettre</span>
+        <span class="parcel-desc">Jusqu'à 2 cm<br/>< 1 kg</span>
+      </button>
+      <button class="parcel-btn" data-size="s" onclick="selectParcel('s',this)">
+        <span class="parcel-ico">📦</span>
+        <span class="parcel-name">Petit</span>
+        <span class="parcel-desc">Jusqu'à 10 cm<br/>< 2 kg</span>
+      </button>
+      <button class="parcel-btn" data-size="m" onclick="selectParcel('m',this)">
+        <span class="parcel-ico">🗃️</span>
+        <span class="parcel-name">Moyen</span>
+        <span class="parcel-desc">Jusqu'à 30 cm<br/>< 10 kg</span>
+      </button>
+      <button class="parcel-btn" data-size="l" onclick="selectParcel('l',this)">
+        <span class="parcel-ico">🧳</span>
+        <span class="parcel-name">Grand</span>
+        <span class="parcel-desc">Jusqu'à 60 cm<br/>< 30 kg</span>
+      </button>
+      <button class="parcel-btn" data-size="xl" onclick="selectParcel('xl',this)">
+        <span class="parcel-ico">🏗️</span>
+        <span class="parcel-name">Très grand</span>
+        <span class="parcel-desc">60 cm+<br/>> 30 kg</span>
+      </button>
+      <button class="parcel-btn" data-size="hand" onclick="selectParcel('hand',this)">
+        <span class="parcel-ico">🤝</span>
+        <span class="parcel-name">En main</span>
+        <span class="parcel-desc">Remise en<br/>main propre</span>
+      </button>
+    </div>
+
+    <!-- ⑥ PRIX & VILLE -->
+    <div class="form-row" style="margin-top:.9rem;">
+      <div class="form-group"><label>Prix (CHF) <span class="req">*</span></label><input type="number" id="sell-price" placeholder="89.00" min="0" step="0.05" oninput="updateCalc()"/></div>
+      <div class="form-group"><label>Ville <span class="req">*</span></label><input type="text" id="sell-loc" placeholder="Berne, BE"/></div>
+    </div>
+    <div class="net-calc" id="net-calc">Prix : <strong id="calc-gross">—</strong> CHF → Commission 12% : <strong id="calc-com">—</strong> CHF → <strong style="color:var(--success)">Vous recevez : <span id="calc-net">—</span> CHF</strong></div>
+    <button class="btn-full btn-red" onclick="doSell()">Publier l'annonce</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ BUY MODAL ═══════════════════ -->
+<div class="modal-overlay" id="buy-modal">
+  <div class="modal" style="text-align:center;">
+    <button class="modal-close" onclick="closeBuyModal()">✕</button>
+    <div class="buy-img" id="buy-img-wrap"></div>
+    <div class="modal-title" id="buy-name" style="margin-bottom:.45rem;"></div>
+    <div style="color:var(--light);font-size:.83rem;margin-bottom:.9rem;line-height:1.55;" id="buy-desc"></div>
+    <div style="background:var(--cream);border-radius:var(--radius-sm);padding:.9rem;text-align:left;border:1px solid var(--border);">
+      <div class="info-row"><span style="color:var(--light)">Vendeur</span><strong id="buy-seller" style="color:var(--red)"></strong></div>
+      <div class="info-row"><span style="color:var(--light)">Type</span><span id="buy-type"></span></div>
+      <div class="info-row"><span style="color:var(--light)">Catégorie</span><span id="buy-cat"></span></div>
+      <div class="info-row"><span style="color:var(--light)">Lieu</span><span id="buy-loc"></span></div>
+      <div class="info-row"><span style="color:var(--light)">Livraison</span><span id="buy-parcel"></span></div>
+      <div class="info-row total"><span>Prix</span><strong id="buy-price" style="font-family:'Playfair Display',serif;font-size:1.15rem;"></strong></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-outline-dark" onclick="contactSeller()">💬 Contacter</button>
+      <button class="btn-full btn-red" onclick="confirmBuy()">Acheter</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ PROFILE SUB-MODAL ═══════════════════ -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProfileModal()">✕</button>
+    <div class="modal-title" id="profile-modal-title"></div>
+    <div id="profile-modal-body"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ CHAT ═══════════════════ -->
+<div class="chat-screen" id="chat-screen">
+  <div class="chat-hd">
+    <button class="chat-back" onclick="closeChat()">←</button>
+    <div class="chat-info">
+      <div class="chat-who" id="chat-name"></div>
+      <div class="chat-about" id="chat-product-info"></div>
+    </div>
+  </div>
+  <div class="chat-body" id="chat-body"></div>
+  <div class="chat-footer">
+    <input type="text" id="chat-input" placeholder="Tapez un message…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button class="chat-send" onclick="sendMsg()"><svg><use href="#ico-send"/></svg></button>
+  </div>
+</div>
+
+<!-- ═══════════════ FIREBASE CDN ═══════════════ -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script>
+// ── INIT FIREBASE avec fallback si CDN bloqué ──
+let fbAuth = null, fbDb = null, googleProvider = null, fbAvailable = false;
+try {
+  const firebaseConfig = {
+    apiKey: "AIzaSyBU1qwhr8TxywWqiucaw0Al5SWPxTuisBM",
+    authDomain: "swiss-market-53c08.firebaseapp.com",
+    projectId: "swiss-market-53c08",
+    storageBucket: "swiss-market-53c08.firebasestorage.app",
+    messagingSenderId: "493902661008",
+    appId: "1:493902661008:web:138c4aef7ffa9ca51e5f15",
+    measurementId: "G-C4HMD6FNNY"
+  };
+  if(typeof firebase !== 'undefined'){
+    if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    fbAuth = firebase.auth();
+    fbDb   = firebase.firestore();
+    googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+    fbAvailable = true;
+    console.log('✅ Firebase initialisé');
+  } else {
+    console.warn('⚠️ Firebase CDN non chargé — mode local activé');
+  }
+} catch(e) {
+  console.warn('⚠️ Firebase erreur init:', e.message);
+}
+</script>
+
+<script>
+const COMMISSION=0.12;
+let users=JSON.parse(localStorage.getItem('sm_users')||'[]');
+let products=JSON.parse(localStorage.getItem('sm_products')||'[]');
+let purchases=JSON.parse(localStorage.getItem('sm_purchases')||'[]');
+let conversations=JSON.parse(localStorage.getItem('sm_convs')||'[]');
+let favorites=JSON.parse(localStorage.getItem('sm_favs')||'[]');
+let currentUser=JSON.parse(sessionStorage.getItem('sm_user')||'null');
+let selectedCat='',selectedType='',selectedBrand='',buyingProduct=null,activeConvId=null;
+let filteredBrands=[];
+
+const CATS=['Mode & Vêtements','Chaussures','Montres & Bijoux','Électronique','Sacs & Accessoires','Alimentation','Maison & Déco','Art & Artisanat','Sport','Autre'];
+const CAT_EMO={'Mode & Vêtements':'👗','Chaussures':'👟','Montres & Bijoux':'⌚','Électronique':'💻','Sacs & Accessoires':'👜','Alimentation':'🧀','Maison & Déco':'🏡','Art & Artisanat':'🎨','Sport':'⚽','Autre':'📦'};
+const BRANDS=['Nike','Adidas','Puma','New Balance','Jordan','Converse','Vans','Reebok','Under Armour','Salomon','Louis Vuitton','Gucci','Chanel','Hermès','Dior','Prada','Balenciaga','Versace','Givenchy','Burberry','Rolex','Omega','TAG Heuer','Patek Philippe','Breitling','IWC','Swatch','Longines','Tissot','Rado','Supreme','Off-White','Palace','Stüssy','Stone Island','CP Company','Moncler','Canada Goose','The North Face',"Arc'teryx",'Apple','Samsung','Sony','Bose','Dyson','Lego','Nintendo','PlayStation','Ferrari','Porsche','BMW','Mercedes','Audi','Autre marque'];
+
+
+// ── SAVE (localStorage + Firestore) ──
+function save(){
+  localStorage.setItem('sm_users',JSON.stringify(users));
+  localStorage.setItem('sm_products',JSON.stringify(products));
+  localStorage.setItem('sm_purchases',JSON.stringify(purchases));
+  localStorage.setItem('sm_convs',JSON.stringify(conversations));
+  localStorage.setItem('sm_favs',JSON.stringify(favorites));
+}
+
+// Sauvegarde un utilisateur dans Firestore
+function saveUserToFirestore(user){
+  if(!fbAvailable||!user||!user.id) return;
+  fbDb.collection('users').doc(String(user.id)).set({
+    fname: user.fname||'', lname: user.lname||'',
+    email: user.email||'', city: user.city||'',
+    google: user.google||false,
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).catch(e=>console.warn('Firestore user save:',e));
+}
+
+// Sauvegarde un article dans Firestore
+function saveProductToFirestore(p){
+  if(!fbAvailable) return;
+  const doc = {
+    name:p.name||'',desc:p.desc||'',cat:p.cat||'',type:p.type||'',
+    brand:p.brand||'',bizName:p.bizName||'',price:p.price||0,city:p.city||'',
+    parcel:p.parcel||'',parcelLabel:p.parcelLabel||'',
+    seller:p.seller||'',sellerId:String(p.sellerId||''),emoji:p.emoji||'📦',
+    imgB64:p.imgB64||'',
+    images:(p.images||[]).slice(0,3),
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  };
+  fbDb.collection('products').doc(String(p.id)).set(doc,{merge:true})
+    .catch(e=>console.warn('Firestore product save:',e));
+}
+
+// Écoute les articles Firestore en temps réel
+function listenProducts(){
+  if(!fbAvailable) return;
+  fbDb.collection('products').orderBy('createdAt','desc').limit(100)
+    .onSnapshot(snap=>{
+      snap.docChanges().forEach(change=>{
+        const d=change.doc;
+        const p={...d.data(),id:Number(d.id)||d.id};
+        if(change.type==='added'||change.type==='modified'){
+          const idx=products.findIndex(x=>String(x.id)===String(p.id));
+          if(idx>-1) products[idx]=p; else products.unshift(p);
+        }
+        if(change.type==='removed'){
+          products=products.filter(x=>String(x.id)!==String(p.id));
+        }
+      });
+      save(); renderProducts();
+    }, e=>console.warn('Firestore listen:',e));
+}
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id==='screen-app'){renderProducts();renderProfile();renderConvList();updateMsgBadge();}}
+function showTab(t){document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');document.querySelectorAll('.bottom-nav .nav-item[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='home')renderProducts();if(t==='search')renderSearchResults();if(t==='profile')renderProfile();if(t==='messages')renderConvList();window.scrollTo(0,0);}
+
+// ── GOOGLE AUTH ──
+function openGooglePopup(){
+  if(!fbAvailable){
+    alert('Firebase non disponible dans ce preview.\nDéployez sur Vercel pour utiliser la vraie connexion Google.');
+    return;
+  }
+  fbAuth.signInWithPopup(googleProvider)
+    .then(result=>{
+      const u=result.user;
+      const nameParts=(u.displayName||'Utilisateur').split(' ');
+      const fname=nameParts[0]||'Utilisateur';
+      const lname=nameParts.slice(1).join(' ')||'';
+      let existing=users.find(x=>x.email===u.email);
+      if(!existing){
+        existing={id:u.uid,fname,lname,email:u.email,city:'',pwd:'google',google:true,photoURL:u.photoURL||''};
+        users.push(existing);
+      } else { existing.id=u.uid; }
+      save(); saveUserToFirestore(existing);
+      currentUser=existing;
+      sessionStorage.setItem('sm_user',JSON.stringify(currentUser));
+      const p=document.getElementById('google-popup');
+      if(p) p.classList.remove('open');
+      showScreen('screen-app');showTab('home');
+    })
+    .catch(e=>{
+      if(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request') return;
+      alert('Connexion Google échouée : '+e.message);
+    });
+}
+function closeGooglePopup(){
+  const p=document.getElementById('google-popup');
+  if(p) p.classList.remove('open');
+}
+
+// ── EMAIL REGISTER ──
+function doRegister(){
+  const fname=v('reg-fname'),lname=v('reg-lname'),email=v('reg-email').toLowerCase(),city=v('reg-city'),pwd=v('reg-pwd'),pwd2=v('reg-pwd2');
+  const al=document.getElementById('reg-alert');
+  if(!fname||!lname||!email||!city||!pwd)return alert_(al,'Veuillez remplir tous les champs.','err');
+  if(pwd.length<6)return alert_(al,'Mot de passe trop court (min. 6 caractères).','err');
+  if(pwd!==pwd2)return alert_(al,'Les mots de passe ne correspondent pas.','err');
+  if(!fbAvailable){
+    // Mode local (preview sans Firebase)
+    if(users.find(u=>u.email===email))return alert_(al,'Un compte existe déjà avec cet email.','err');
+    const user={id:'local_'+Date.now(),fname,lname,email,city,pwd,google:false};
+    users.push(user);save();currentUser=user;
+    sessionStorage.setItem('sm_user',JSON.stringify(user));
+    showScreen('screen-app');showTab('home');return;
+  }
+  alert_(al,'Création du compte…','ok');
+  fbAuth.createUserWithEmailAndPassword(email,pwd)
+    .then(result=>{
+      const user={id:result.user.uid,fname,lname,email,city,pwd:'firebase',google:false};
+      users.push(user);save();saveUserToFirestore(user);
+      currentUser=user;sessionStorage.setItem('sm_user',JSON.stringify(user));
+      showScreen('screen-app');showTab('home');
+    })
+    .catch(e=>{
+      const msgs={'auth/email-already-in-use':'Un compte existe déjà avec cet email.','auth/invalid-email':'Email invalide.','auth/weak-password':'Mot de passe trop faible.'};
+      alert_(al,msgs[e.code]||e.message,'err');
+    });
+}
+
+// ── EMAIL LOGIN ──
+function doLogin(){
+  const email=v('login-email').toLowerCase(),pwd=v('login-pwd');
+  const al=document.getElementById('login-alert');
+  if(!email||!pwd)return alert_(al,'Entrez votre email et mot de passe.','err');
+  if(!fbAvailable){
+    // Mode local (preview sans Firebase)
+    const user=users.find(u=>u.email===email&&u.pwd===pwd);
+    if(!user)return alert_(al,'Email ou mot de passe incorrect.','err');
+    currentUser=user;sessionStorage.setItem('sm_user',JSON.stringify(user));
+    showScreen('screen-app');showTab('home');return;
+  }
+  alert_(al,'Connexion…','ok');
+  fbAuth.signInWithEmailAndPassword(email,pwd)
+    .then(result=>{
+      let user=users.find(u=>u.email===email);
+      if(!user){user={id:result.user.uid,fname:'Utilisateur',lname:'',email,city:'',pwd:'firebase',google:false};users.push(user);save();}
+      user.id=result.user.uid;
+      currentUser=user;sessionStorage.setItem('sm_user',JSON.stringify(user));
+      showScreen('screen-app');showTab('home');
+    })
+    .catch(e=>{
+      const msgs={'auth/user-not-found':'Aucun compte avec cet email.','auth/wrong-password':'Mot de passe incorrect.','auth/invalid-credential':'Email ou mot de passe incorrect.'};
+      alert_(al,msgs[e.code]||'Connexion échouée : '+e.message,'err');
+    });
+}
+
+// ── LOGOUT ──
+function doLogout(){
+  if(fbAvailable) fbAuth.signOut().catch(()=>{});
+  currentUser=null;sessionStorage.removeItem('sm_user');showScreen('screen-landing');
+}
+
+function isFav(pid){return !!(currentUser&&favorites.some(f=>f.userId===currentUser.id&&f.productId===pid));}
+function toggleFav(pid,btn,e){e.stopPropagation();if(!currentUser)return;if(isFav(pid)){favorites=favorites.filter(f=>!(f.userId===currentUser.id&&f.productId===pid));btn.classList.remove('active');btn.textContent='🤍';}else{favorites.push({userId:currentUser.id,productId:pid});btn.classList.add('active');btn.textContent='❤️';}save();}
+
+function renderProducts(){
+  const cf=v('cat-filter'),tf=v('type-filter');
+  const list=products.filter(p=>(!cf||p.cat===cf||cf.includes(p.cat))&&(!tf||p.type===tf));
+  const grid=document.getElementById('products-grid');
+  if(!list.length){grid.innerHTML=(cf||tf)?'<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>Aucun article avec ces filtres</p></div>':'<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🛍️</div><p style="font-weight:700;font-size:.95rem;color:var(--dark)">La marketplace est vide pour l\'instant</p><p>Soyez le premier à mettre un article en vente.</p><button onclick="openSellModal()" style="margin-top:1rem;background:var(--red);color:#fff;border:none;padding:.6rem 1.3rem;border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;font-family:Inter,sans-serif">+ Vendre un article</button></div>';return;}
+  grid.innerHTML=list.map(productCard).join('');
+}
+function productCard(p){
+  const img=p.imgB64?`<img src="${p.imgB64}" alt=""/>`:`<span style="font-size:3rem;opacity:.75">${p.emoji||'📦'}</span>`;
+  const tb=p.type==='brand'?`<span class="pbadge pbrand">🏷 ${esc(p.brand)}</span>`:`<span class="pbadge pown">🌿 ${esc(p.bizName||'Créateur')}</span>`;
+  const fav=isFav(p.id);
+  return `<div class="product-card" onclick="openBuyModal(${p.id})">
+    <div class="product-img">
+      <div class="badge-row"><span class="pbadge pcat">${CAT_EMO[p.cat]||'📦'}</span>${tb}</div>
+      ${img}
+      <button class="fav-btn${fav?' active':''}" onclick="toggleFav(${p.id},this,event)">${fav?'❤️':'🤍'}</button>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${esc(p.name)}</div>
+      <div class="product-seller">Par <strong>${esc(p.seller)}</strong> · ${esc(p.city||'')}</div>
+      <div class="product-footer"><div class="product-price">${formatChf(p.price)} <small>CHF</small></div><button class="btn-view">Voir</button></div>
+    </div></div>`;
+}
+
+function qs(term){document.getElementById('search-input').value=term;renderSearchResults();}
+function renderSearchResults(){const q=(v('search-input')||'').toLowerCase().trim();const grid=document.getElementById('search-grid');if(!q){grid.innerHTML='<div class="empty-state" style="grid-column:1/-1;padding:2.5rem"><div class="empty-icon">💡</div><p>Tapez un terme ou choisissez un tag</p></div>';return;}const list=products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||(p.brand||'').toLowerCase().includes(q)||(p.bizName||'').toLowerCase().includes(q)||(p.cat||'').toLowerCase().includes(q));grid.innerHTML=list.length?list.map(productCard).join(''):'<div class="empty-state" style="grid-column:1/-1;padding:2rem"><div class="empty-icon">😕</div><p>Aucun résultat pour « <strong>'+esc(q)+'</strong> »</p></div>';}
+
+function openBuyModal(id){if(!currentUser){showScreen('screen-login');return;}buyingProduct=products.find(p=>p.id===id);if(!buyingProduct)return;const w=document.getElementById('buy-img-wrap');const imgs=buyingProduct.images&&buyingProduct.images.length?buyingProduct.images:(buyingProduct.imgB64?[buyingProduct.imgB64]:[]);if(imgs.length>1){let cur=0;const render=()=>{w.innerHTML=`<div style="position:relative;width:100%;height:100%;"><img src="${imgs[cur]}" style="width:100%;height:100%;object-fit:cover;display:block;"/><button onclick="event.stopPropagation();curImg(${id},-1)" style="position:absolute;left:.4rem;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;">‹</button><button onclick="event.stopPropagation();curImg(${id},1)" style="position:absolute;right:.4rem;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;">›</button><div style="position:absolute;bottom:.4rem;left:50%;transform:translateX(-50%);display:flex;gap:.3rem;">${imgs.map((_,i)=>`<div style="width:6px;height:6px;border-radius:50%;background:${i===cur?'#fff':'rgba(255,255,255,.45)'}"></div>`).join('')}</div></div>`;};window._buyImgs=imgs;window._buyImgCur=0;render();window.curImg=(pid,d)=>{window._buyImgCur=(window._buyImgCur+d+imgs.length)%imgs.length;w.innerHTML=`<div style="position:relative;width:100%;height:100%;"><img src="${imgs[window._buyImgCur]}" style="width:100%;height:100%;object-fit:cover;display:block;"/><button onclick="event.stopPropagation();curImg(${id},-1)" style="position:absolute;left:.4rem;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;">‹</button><button onclick="event.stopPropagation();curImg(${id},1)" style="position:absolute;right:.4rem;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.45);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;">›</button><div style="position:absolute;bottom:.4rem;left:50%;transform:translateX(-50%);display:flex;gap:.3rem;">${imgs.map((_,i)=>`<div style="width:6px;height:6px;border-radius:50%;background:${i===window._buyImgCur?'#fff':'rgba(255,255,255,.45)'}"></div>`).join('')}</div></div>`;};}else if(imgs.length===1){w.innerHTML=`<img src="${imgs[0]}" alt=""/>`;}else{w.innerHTML=`<span style="font-size:3.5rem">${buyingProduct.emoji||'📦'}</span>`;}document.getElementById('buy-name').textContent=buyingProduct.name;document.getElementById('buy-desc').textContent=buyingProduct.desc;document.getElementById('buy-seller').textContent=buyingProduct.seller;document.getElementById('buy-type').textContent=buyingProduct.type==='brand'?'🏷 '+buyingProduct.brand:'🌿 '+(buyingProduct.bizName||'');document.getElementById('buy-cat').textContent=buyingProduct.cat;document.getElementById('buy-loc').textContent=buyingProduct.city||'–';document.getElementById('buy-parcel').textContent=buyingProduct.parcelLabel||'–';document.getElementById('buy-price').textContent=formatChf(buyingProduct.price)+' CHF';document.getElementById('buy-modal').classList.add('open');}
+function closeBuyModal(){document.getElementById('buy-modal').classList.remove('open');}
+function confirmBuy(){if(!buyingProduct||!currentUser)return;if(buyingProduct.sellerId===currentUser.id){alert('Vous ne pouvez pas acheter votre propre article.');return;}purchases.push({userId:currentUser.id,productId:buyingProduct.id,date:new Date().toISOString(),price:buyingProduct.price});save();closeBuyModal();document.getElementById('confirm-detail').innerHTML=`<div class="info-row"><span>Article</span><strong>${esc(buyingProduct.name)}</strong></div><div class="info-row"><span>Vendeur</span><span>${esc(buyingProduct.seller)}</span></div><div class="info-row"><span>Date</span><span>${new Date().toLocaleDateString('fr-CH')}</span></div><div class="info-row total"><span>Prix payé</span><strong>${formatChf(buyingProduct.price)} CHF</strong></div>`;showScreen('screen-purchase');}
+
+function contactSeller(){if(!buyingProduct||!currentUser)return;if(buyingProduct.sellerId===currentUser.id){alert('Vous ne pouvez pas vous contacter vous-même.');return;}const conv=getOrCreateConv(currentUser.id,buyingProduct.sellerId,buyingProduct.id);closeBuyModal();showTab('messages');setTimeout(()=>openChat(conv.id),200);}
+function getOrCreateConv(a,b,pid){const key=[a,b].sort().join('-')+'-'+pid;let c=conversations.find(x=>x.key===key);if(!c){c={id:Date.now()+Math.random(),key,participants:[a,b],productId:pid,messages:[],updated:Date.now()};conversations.push(c);save();}return c;}
+function renderConvList(){const list=document.getElementById('conv-list');if(!currentUser){list.innerHTML='';return;}const mine=conversations.filter(c=>c.participants.includes(currentUser.id)).sort((a,b)=>b.updated-a.updated);if(!mine.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💬</div><p style="font-weight:600">Aucun message</p><p>Appuyez sur "Contacter" depuis un article pour démarrer une conversation.</p></div>';return;}list.innerHTML=mine.map(c=>{const oid=c.participants.find(id=>id!==currentUser.id);const other=users.find(u=>u.id===oid)||{fname:'?',lname:''};const prod=products.find(p=>p.id===c.productId);const last=c.messages[c.messages.length-1];const preview=last?(last.fromId===currentUser.id?'Vous : ':'')+last.text:'(Aucun message)';const unread=c.messages.some(m=>m.fromId!==currentUser.id&&!m.read);return `<div class="conv-item" onclick="openChat(${c.id})"><div class="conv-av">${(other.fname[0]||'?').toUpperCase()}</div><div class="conv-meta"><div class="conv-top"><div class="conv-name">${esc(other.fname+' '+other.lname)}</div><div class="conv-time">${formatTime(last?last.time:c.updated)}</div></div><div class="conv-preview">${esc(preview)}</div><div class="conv-product-tag">${prod?'📦 '+esc(prod.name):'Article supprimé'}</div></div>${unread?'<div class="unread-dot"></div>':''}</div>`}).join('');}
+function openChat(convId){const c=conversations.find(x=>x.id===convId);if(!c)return;activeConvId=convId;c.messages.forEach(m=>{if(m.fromId!==currentUser.id)m.read=true;});save();updateMsgBadge();const oid=c.participants.find(id=>id!==currentUser.id);const other=users.find(u=>u.id===oid)||{fname:'Utilisateur',lname:''};const prod=products.find(p=>p.id===c.productId);document.getElementById('chat-name').textContent=other.fname+' '+other.lname;document.getElementById('chat-product-info').textContent=prod?'📦 '+prod.name+' · '+formatChf(prod.price)+' CHF':'Article supprimé';renderChatBody();document.getElementById('chat-screen').classList.add('open');document.getElementById('chat-input').focus();}
+function closeChat(){document.getElementById('chat-screen').classList.remove('open');activeConvId=null;renderConvList();}
+function renderChatBody(){const c=conversations.find(x=>x.id===activeConvId);if(!c)return;const body=document.getElementById('chat-body');if(!c.messages.length){body.innerHTML='<div style="text-align:center;color:var(--lighter);font-size:.83rem;padding:2.5rem 1rem">👋 Démarrez la conversation</div>';return;}body.innerHTML=c.messages.map(m=>{const mine=m.fromId===currentUser.id;return `<div class="msg ${mine?'me':'them'}">${esc(m.text)}<div class="msg-time">${formatTime(m.time)}</div></div>`;}).join('');body.scrollTop=body.scrollHeight;}
+function sendMsg(){if(!activeConvId)return;const inp=document.getElementById('chat-input'),text=inp.value.trim();if(!text)return;const c=conversations.find(x=>x.id===activeConvId);c.messages.push({fromId:currentUser.id,text,time:Date.now(),read:false});c.updated=Date.now();save();inp.value='';renderChatBody();}
+function updateMsgBadge(){if(!currentUser){document.getElementById('msg-badge').style.display='none';return;}const n=conversations.filter(c=>c.participants.includes(currentUser.id)).reduce((s,c)=>s+c.messages.filter(m=>m.fromId!==currentUser.id&&!m.read).length,0);const b=document.getElementById('msg-badge');if(n>0){b.textContent=n>9?'9+':n;b.style.display='flex';}else b.style.display='none';}
+
+function openSellModal(){if(!currentUser){showScreen('screen-login');return;}selectedCat='';selectedType='';selectedBrand='';sellImages=[];selectedParcel='';['sell-name','sell-desc','sell-price','own-bizname','brand-search'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});document.getElementById('sell-loc').value=currentUser.city||'';document.getElementById('sell-alert').innerHTML='';document.getElementById('upload-zone').style.display='block';document.getElementById('photos-grid').innerHTML='';document.getElementById('net-calc').style.display='none';document.getElementById('brand-section').style.display='none';document.getElementById('own-section').style.display='none';document.getElementById('type-btn-brand').classList.remove('active');document.getElementById('type-btn-own').classList.remove('active');document.querySelectorAll('.parcel-btn').forEach(b=>b.classList.remove('active'));document.getElementById('sell-cats').innerHTML=CATS.map(c=>`<button class="cat-btn" onclick="selectCat('${c}',this)">${CAT_EMO[c]} ${c}</button>`).join('');filteredBrands=[...BRANDS];renderBrands();document.getElementById('sell-modal').classList.add('open');}
+let sellImages=[];
+function addImages(input){
+  const files=Array.from(input.files);
+  const remaining=6-sellImages.length;
+  const toAdd=files.slice(0,remaining);
+  toAdd.forEach(file=>{
+    if(file.size>5*1024*1024){alert('Image trop grande (max 5 MB) : '+file.name);return;}
+    const r=new FileReader();
+    r.onload=e=>{sellImages.push(e.target.result);renderPhotosGrid();};
+    r.readAsDataURL(file);
+  });
+  input.value='';
+}
+function renderPhotosGrid(){
+  const grid=document.getElementById('photos-grid');
+  grid.innerHTML=sellImages.map((src,i)=>`
+    <div style="position:relative;border-radius:9px;overflow:hidden;border:1.5px solid var(--border);aspect-ratio:1;">
+      <img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      ${i===0?'<div style="position:absolute;top:.3rem;left:.3rem;background:var(--red);color:#fff;font-size:.58rem;font-weight:700;padding:.15rem .42rem;border-radius:4px;">PRINCIPALE</div>':''}
+      <button onclick="removeImg(${i})" style="position:absolute;top:.3rem;right:.3rem;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.55);border:none;color:#fff;font-size:.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>`).join('');
+  const zone=document.getElementById('upload-zone');
+  zone.style.display=sellImages.length>=6?'none':'block';
+  document.getElementById('upload-txt').innerHTML=sellImages.length>0
+    ?`<strong style="color:var(--success)">✓ ${sellImages.length} photo${sellImages.length>1?'s':''} ajoutée${sellImages.length>1?'s':''}</strong><br/><small>Cliquez pour en ajouter d'autres (max 6)</small>`
+    :'Cliquez pour ajouter des photos<br/><small>JPG, PNG, WEBP — max 5 MB chacune</small>';
+}
+function removeImg(i){sellImages.splice(i,1);renderPhotosGrid();}
+let selectedParcel='';
+function selectParcel(size,btn){selectedParcel=size;document.querySelectorAll('.parcel-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function closeSellModal(){document.getElementById('sell-modal').classList.remove('open');}
+function selectType(t){selectedType=t;selectedBrand='';document.getElementById('type-btn-brand').classList.toggle('active',t==='brand');document.getElementById('type-btn-own').classList.toggle('active',t==='own');document.getElementById('brand-section').style.display=t==='brand'?'block':'none';document.getElementById('own-section').style.display=t==='own'?'block':'none';}
+function selectCat(c,el){selectedCat=c;document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function renderBrands(){document.getElementById('brand-grid').innerHTML=filteredBrands.map(b=>`<button class="brand-btn${selectedBrand===b?' active':''}" onclick="selectBrand('${b.replace(/'/g,"\\'")}')">${b}</button>`).join('');}
+function filterBrands(){filteredBrands=BRANDS.filter(b=>b.toLowerCase().includes(document.getElementById('brand-search').value.toLowerCase()));renderBrands();}
+function selectBrand(b){selectedBrand=b;document.getElementById('brand-selected-info').textContent='✓ Marque : '+b;renderBrands();}
+function updateCalc(){const p=parseFloat(document.getElementById('sell-price').value);const b=document.getElementById('net-calc');if(!p||p<=0){b.style.display='none';return;}document.getElementById('calc-gross').textContent=formatChf(p);document.getElementById('calc-com').textContent=formatChf(p*COMMISSION);document.getElementById('calc-net').textContent=formatChf(p*(1-COMMISSION));b.style.display='block';}
+function doSell(){
+  const al=document.getElementById('sell-alert');
+  const name=v('sell-name'),desc=v('sell-desc'),price=parseFloat(v('sell-price')),loc=v('sell-loc');
+  if(!sellImages.length)return alert_(al,'Ajoutez au moins une photo (obligatoire).','err');
+  if(!selectedType)return alert_(al,'Choisissez le type d\'article.','err');
+  if(selectedType==='brand'&&!selectedBrand)return alert_(al,'S\u00e9lectionnez la marque.','err');
+  if(selectedType==='own'&&!v('own-bizname'))return alert_(al,'Entrez le nom de votre entreprise.','err');
+  if(!name)return alert_(al,'Entrez le nom de l\'article.','err');
+  if(!desc)return alert_(al,'Ajoutez une description.','err');
+  if(!selectedCat)return alert_(al,'Choisissez une cat\u00e9gorie.','err');
+  if(!selectedParcel)return alert_(al,'Choisissez la taille du colis.','err');
+  if(!price||price<=0)return alert_(al,'Entrez un prix valide.','err');
+  if(!loc)return alert_(al,'Entrez votre ville.','err');
+  const PARCEL_LABELS={'xs':'\uD83D\uDCE9 Lettre','s':'\uD83D\uDCE6 Petit colis','m':'\uD83D\uDDC3\uFE0F Colis moyen','l':'\uD83E\uDDF3 Grand colis','xl':'\uD83C\uDF97\uFE0F Tr\u00e8s grand colis','hand':'\uD83E\uDD1D Remise en main propre'};
+  products.unshift({id:Date.now(),name,desc,cat:selectedCat,type:selectedType,brand:selectedType==='brand'?selectedBrand:'',bizName:selectedType==='own'?v('own-bizname'):'',imgB64:sellImages[0],images:[...sellImages],emoji:CAT_EMO[selectedCat]||'\uD83D\uDCE6',price,parcel:selectedParcel,parcelLabel:PARCEL_LABELS[selectedParcel]||'',seller:currentUser.fname+' '+currentUser.lname,sellerId:currentUser.id,city:loc});
+  save();
+  saveProductToFirestore(products[0]);
+  closeSellModal();showTab('profile');renderProducts();
+}
+
+function renderProfile(){if(!currentUser)return;document.getElementById('profile-avatar').textContent=(currentUser.fname[0]||'?').toUpperCase();document.getElementById('profile-name').textContent=currentUser.fname+' '+currentUser.lname;document.getElementById('profile-email').textContent=currentUser.email;document.getElementById('profile-city').textContent='📍 '+(currentUser.city||'');const mine=products.filter(p=>p.sellerId===currentUser.id);const myBuys=purchases.filter(p=>p.userId===currentUser.id);const mySales=purchases.filter(p=>mine.find(l=>l.id===p.productId));const rev=mySales.reduce((s,p)=>s+p.price*(1-COMMISSION),0);document.getElementById('stat-listings').textContent=mine.length;document.getElementById('stat-purchases').textContent=myBuys.length;document.getElementById('stat-revenue').textContent=formatChf(rev);document.getElementById('stat-sales').textContent=mySales.length;document.getElementById('stat-commission').textContent=formatChf(mySales.reduce((s,p)=>s+p.price*COMMISSION,0))+' CHF';}
+
+function openProfileModal(type){const modal=document.getElementById('profile-modal');const title=document.getElementById('profile-modal-title');const body=document.getElementById('profile-modal-body');
+if(type==='listings'){title.textContent='Mes annonces';const mine=products.filter(p=>p.sellerId===currentUser.id);if(!mine.length){body.innerHTML='<div class="empty-state" style="padding:1.5rem"><div class="empty-icon">📭</div><p>Pas encore d\'annonces.</p></div>';modal.classList.add('open');return;}body.innerHTML=mine.map(p=>`<div class="listing-row"><div class="listing-thumb">${p.imgB64?`<img src="${p.imgB64}"/>`:`<span>${p.emoji||'📦'}</span>`}</div><div class="listing-info"><div class="listing-name">${esc(p.name)}</div><div class="listing-meta">${p.type==='brand'?'🏷 '+esc(p.brand):'🌿 '+esc(p.bizName)} · ${esc(p.cat)}</div></div><span class="listing-price">${formatChf(p.price)} CHF</span><button class="btn-del" onclick="delListing(${p.id})">✕</button></div>`).join('');}
+else if(type==='favorites'){title.textContent='Mes favoris';const ids=favorites.filter(f=>f.userId===currentUser.id).map(f=>f.productId);const fps=products.filter(p=>ids.includes(p.id));if(!fps.length){body.innerHTML='<div class="empty-state" style="padding:1.5rem"><div class="empty-icon">🤍</div><p>Aucun favori pour l\'instant.</p><p style="font-size:.81rem;margin-top:.3rem">Appuyez sur 🤍 sur un article pour l\'ajouter.</p></div>';modal.classList.add('open');return;}body.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">'+fps.map(p=>{const img=p.imgB64?`<img src="${p.imgB64}" style="width:100%;height:100%;object-fit:cover"/>`:`<span style="font-size:2rem">${p.emoji||'📦'}</span>`;return `<div style="background:var(--cream);border-radius:10px;overflow:hidden;border:1px solid var(--border);cursor:pointer" onclick="closeProfileModal();openBuyModal(${p.id})"><div style="height:88px;display:flex;align-items:center;justify-content:center;background:#f7f4f0;position:relative">${img}<button class="fav-btn active" onclick="removeFav(${p.id},event)" style="width:26px;height:26px;font-size:.82rem">❤️</button></div><div style="padding:.5rem .55rem"><div style="font-weight:600;font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div><div style="font-family:'Playfair Display',serif;font-size:.88rem;font-weight:700;color:var(--red);margin-top:.12rem">${formatChf(p.price)} CHF</div></div></div>`}).join('')+'</div>';}
+else if(type==='settings'){title.textContent='Paramètres du compte';body.innerHTML=`<div id="settings-alert"></div><div class="settings-sec-title">Informations personnelles</div><div class="form-group"><label>Prénom</label><div class="inline-field"><input type="text" id="s-fname" value="${esc(currentUser.fname)}"/><button class="btn-save-sm" onclick="saveField('fname','s-fname')">Enregistrer</button></div></div><div class="form-group"><label>Nom</label><div class="inline-field"><input type="text" id="s-lname" value="${esc(currentUser.lname)}"/><button class="btn-save-sm" onclick="saveField('lname','s-lname')">Enregistrer</button></div></div><div class="form-group"><label>Ville / Canton</label><div class="inline-field"><input type="text" id="s-city" value="${esc(currentUser.city||'')}"/><button class="btn-save-sm" onclick="saveField('city','s-city')">Enregistrer</button></div></div><div class="settings-sec-title">Sécurité</div><div class="form-group"><label>Nouveau mot de passe</label><input type="password" id="s-pwd" placeholder="Minimum 6 caractères"/></div><div class="form-group"><label>Confirmer</label><input type="password" id="s-pwd2" placeholder="Répétez"/></div><button class="btn-save-sm" style="width:100%;padding:.72rem;font-size:.86rem;border-radius:8px" onclick="savePwd()">Changer le mot de passe</button><div class="settings-sec-title">Zone de danger</div><button class="btn-danger" onclick="deleteAccount()">🗑️ Supprimer mon compte définitivement</button>`;}
+modal.classList.add('open');}
+function closeProfileModal(){document.getElementById('profile-modal').classList.remove('open');}
+function removeFav(pid,e){e.stopPropagation();favorites=favorites.filter(f=>!(f.userId===currentUser.id&&f.productId===pid));save();openProfileModal('favorites');}
+function delListing(id){if(!confirm('Retirer cette annonce ?'))return;products=products.filter(p=>p.id!==id);save();renderProfile();renderProducts();openProfileModal('listings');}
+function saveField(field,inputId){const val=document.getElementById(inputId).value.trim();const al=document.getElementById('settings-alert');if(!val)return alert_(al,'Ce champ ne peut pas être vide.','err');currentUser[field]=val;const idx=users.findIndex(u=>u.id===currentUser.id);if(idx>-1)users[idx][field]=val;save();sessionStorage.setItem('sm_user',JSON.stringify(currentUser));renderProfile();alert_(al,'✓ Modifié avec succès !','ok');}
+function savePwd(){const pwd=document.getElementById('s-pwd').value.trim(),pwd2=document.getElementById('s-pwd2').value.trim();const al=document.getElementById('settings-alert');if(!pwd)return alert_(al,'Entrez un nouveau mot de passe.','err');if(pwd.length<6)return alert_(al,'Minimum 6 caractères.','err');if(pwd!==pwd2)return alert_(al,'Les mots de passe ne correspondent pas.','err');if(currentUser.google)return alert_(al,'Compte Google — pas de mot de passe à modifier.','err');currentUser.pwd=pwd;const idx=users.findIndex(u=>u.id===currentUser.id);if(idx>-1)users[idx].pwd=pwd;save();sessionStorage.setItem('sm_user',JSON.stringify(currentUser));document.getElementById('s-pwd').value='';document.getElementById('s-pwd2').value='';alert_(al,'✓ Mot de passe modifié !','ok');}
+function deleteAccount(){
+  if(!confirm('⚠️ Supprimer définitivement votre compte et toutes vos données ? Cette action est irréversible.'))return;
+  if(fbAvailable){
+    fbDb.collection('users').doc(String(currentUser.id)).delete().catch(()=>{});
+    products.filter(p=>p.sellerId===currentUser.id).forEach(p=>{
+      fbDb.collection('products').doc(String(p.id)).delete().catch(()=>{});
+    });
+    if(fbAuth.currentUser) fbAuth.currentUser.delete().catch(()=>{});
+  }
+  users=users.filter(u=>u.id!==currentUser.id);
+  products=products.filter(p=>p.sellerId!==currentUser.id);
+  purchases=purchases.filter(p=>p.userId!==currentUser.id);
+  favorites=favorites.filter(f=>f.userId!==currentUser.id);
+  save();doLogout();
+}
+
+function v(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function formatChf(n){return Number(n||0).toFixed(2).replace('.',',');}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function alert_(el,msg,type){el.innerHTML=msg?`<div class="alert alert-${type==='err'?'err':'ok'}">${esc(msg)}</div>`:'';}
+function formatTime(ts){const d=new Date(ts),now=new Date();if(d.toDateString()===now.toDateString())return d.toLocaleTimeString('fr-CH',{hour:'2-digit',minute:'2-digit'});const diff=(now-d)/864e5;if(diff<7)return d.toLocaleDateString('fr-CH',{weekday:'short'});return d.toLocaleDateString('fr-CH',{day:'2-digit',month:'2-digit'});}
+
+// ── AUTH STATE + INIT ──
+window.addEventListener('load', ()=>{
+  if(fbAvailable){
+    fbAuth.onAuthStateChanged(fbUser=>{
+      if(fbUser && !currentUser){
+        let user=users.find(u=>u.email===fbUser.email);
+        if(!user){
+          const nameParts=(fbUser.displayName||'Utilisateur').split(' ');
+          user={id:fbUser.uid,fname:nameParts[0]||'Utilisateur',lname:nameParts.slice(1).join(' ')||'',email:fbUser.email||'',city:'',pwd:'firebase',google:(fbUser.providerData[0]?.providerId==='google.com')};
+          users.push(user);save();
+        }
+        user.id=fbUser.uid;
+        currentUser=user;
+        sessionStorage.setItem('sm_user',JSON.stringify(user));
+        showScreen('screen-app');showTab('home');
+      }
+      listenProducts();
+    });
+  }
+  if(currentUser){showScreen('screen-app');showTab('home');}
+});
+</script>
+</body>
+</html>
